@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import {
-  Geist,
-  Geist_Mono,
   Google_Sans_Code,
   Google_Sans_Flex,
   Ubuntu_Mono,
+  Work_Sans,
 } from "next/font/google";
+import {
+  ClerkProvider,
+  SignInButton,
+  SignUpButton,
+  SignedIn,
+  SignedOut,
+  UserButton,
+} from "@clerk/nextjs";
+import { neobrutalism } from "@clerk/themes";
 
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
+
+const workSans = Work_Sans({ subsets: ["latin"] });
 
 const googleSansFlex = Google_Sans_Flex({
   variable: "--font-google-sans-flex",
@@ -39,22 +49,37 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-    >
-      <body
-        className={`${googleSansFlex.variable} ${googleSansCode.variable} antialiased`}
+    <ClerkProvider appearance={{ theme: neobrutalism }}>
+      <html
+        lang="en"
+        suppressHydrationWarning
       >
-        <ThemeProvider
-          attribute={"class"}
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
+        <body
+          className={`${workSans.className} ${googleSansCode.variable} antialiased`}
         >
-          {children}
-        </ThemeProvider>
-      </body>
-    </html>
+          <ThemeProvider
+            attribute={"class"}
+            defaultTheme="light"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <header className="flex justify-end items-center p-4 gap-4 h-16">
+              <SignedOut>
+                <SignInButton />
+                <SignUpButton>
+                  <button className="rounded bg-violet-400 text-white p-2">
+                    Sign Up
+                  </button>
+                </SignUpButton>
+              </SignedOut>
+              <SignedIn>
+                <UserButton />
+                {children}
+              </SignedIn>
+            </header>
+          </ThemeProvider>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }
