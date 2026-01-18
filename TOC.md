@@ -1,0 +1,27 @@
+# TOC
+
+## Description: AI-powered code editor mocking Cursor
+
+## Tech stack
+
+- Foundation: Nextjs, Typescript
+- Database & Realtime sync: Convex
+- Authentication & Billing: Clerk
+- Powering AI agents and Background Jobs: Inngest
+- Editor: Codemirror6
+- In Browser Code Execution: Webcontainers
+- URL Scraping: FireCrawl
+- Error Tracking and AI Monitoring: Sentry
+- Pull Request Review Workflow: Coderabbit
+
+## chapter 1. project setup
+
+- Initialize Next.js with Typescript setup
+- Install and configure shadcn/ui components
+- Add a theme provider
+- configure fonts and global css
+
+> :warning: Important
+>
+> - SHOULD have default export
+> - its name should be "page.tsx"
