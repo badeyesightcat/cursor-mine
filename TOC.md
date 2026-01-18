@@ -25,3 +25,10 @@
 >
 > - SHOULD have default export
 > - its name should be "page.tsx"
+
+## chapter 2. authentication
+
+- Setup Clerk account and SDK
+- Configure authentication provider and middleware
+- Create sign-in and sign-up flows
+- Build authenticated and unauthenticated views
