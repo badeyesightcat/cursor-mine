@@ -32,3 +32,10 @@
 - Configure authentication provider and middleware
 - Create sign-in and sign-up flows
 - Build authenticated and unauthenticated views
+
+## chapter 3. database setup
+
+- Setup Convex account and project
+- Install Convex SDK and CLI tools
+- Create table with CRUD operations
+- Configure Convex provider with Clerk authentication
