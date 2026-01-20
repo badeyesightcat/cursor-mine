@@ -1,36 +1,27 @@
 import type { Metadata } from "next";
 import {
   Google_Sans_Code,
-  Google_Sans_Flex,
-  Ubuntu_Mono,
+  // Google_Sans_Flex,
+  // Ubuntu_Mono,
   Work_Sans,
 } from "next/font/google";
-import {
-  ClerkProvider,
-  SignInButton,
-  SignUpButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
-} from "@clerk/nextjs";
-import { neobrutalism } from "@clerk/themes";
 
-import { ThemeProvider } from "@/components/theme-provider";
+import { Providers } from "@/components/providers";
 
 import "./globals.css";
 
 const workSans = Work_Sans({ subsets: ["latin"] });
 
-const googleSansFlex = Google_Sans_Flex({
-  variable: "--font-google-sans-flex",
-  subsets: ["latin"],
-});
+// const googleSansFlex = Google_Sans_Flex({
+//   variable: "--font-google-sans-flex",
+//   subsets: ["latin"],
+// });
 
-const ubuntuMono = Ubuntu_Mono({
-  variable: "--font-ubuntu-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
+// const ubuntuMono = Ubuntu_Mono({
+//   variable: "--font-ubuntu-mono",
+//   subsets: ["latin"],
+//   weight: ["400", "700"],
+// });
 
 const googleSansCode = Google_Sans_Code({
   variable: "--font-google-sans-code",
@@ -49,37 +40,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider appearance={{ theme: neobrutalism }}>
-      <html
-        lang="en"
-        suppressHydrationWarning
+    <html
+      lang="en"
+      suppressHydrationWarning
+    >
+      <body
+        className={`${workSans.className} ${googleSansCode.variable} antialiased`}
       >
-        <body
-          className={`${workSans.className} ${googleSansCode.variable} antialiased`}
-        >
-          <ThemeProvider
-            attribute={"class"}
-            defaultTheme="light"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <header className="flex justify-end items-center p-4 gap-4 h-16">
-              <SignedOut>
-                <SignInButton />
-                <SignUpButton>
-                  <button className="rounded bg-violet-400 text-white p-2">
-                    Sign Up
-                  </button>
-                </SignUpButton>
-              </SignedOut>
-              <SignedIn>
-                <UserButton />
-                {children}
-              </SignedIn>
-            </header>
-          </ThemeProvider>
-        </body>
-      </html>
-    </ClerkProvider>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
   );
 }
