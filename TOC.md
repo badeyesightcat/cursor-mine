@@ -39,3 +39,11 @@
 - Install Convex SDK and CLI tools
 - Create table with CRUD operations
 - Configure Convex provider with Clerk authentication
+
+## chapter 4. background jobs
+
+- Set up AI SDK
+- Create blocking API route
+- Set up Inngest SDK
+- Create background job
+- Compare: blocking vs non-blocking
