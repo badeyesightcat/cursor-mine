@@ -47,3 +47,10 @@
 - Set up Inngest SDK
 - Create background job
 - Compare: blocking vs non-blocking
+
+## chapter 5. firecrawl AI
+
+- Demonstrate outedated AI code patterns
+- Set up Firecrawl web scraping
+- Extract URLs from user prompts
+- Enhance prompts with live documentation
