@@ -54,3 +54,11 @@
 - Set up Firecrawl web scraping
 - Extract URLs from user prompts
 - Enhance prompts with live documentation
+
+## chapter 6. error tracking
+
+- Set up Sentry with Next.js wizard
+- Catch background job failures with Inngest
+- Monitor AI calls and token usage
+- Add structured logs for user interactions
+- Implement user context for better debugging
