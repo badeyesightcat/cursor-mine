@@ -69,4 +69,4 @@
 - Build projects creation and get feature (Backend)
 - Create projects list layout (UI)
 - Add keyboard shortcuts and command palette (UX, UI)
-- screenshot for the chatper: ![chapter7-projects](/project_screenshots/07-projects.png)
+- screenshot for the chapter: <img src="./project_screenshots/07-projects.png" width="500">

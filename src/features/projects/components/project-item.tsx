@@ -42,7 +42,7 @@ export const ContinueCard = ({ data }: { data: Doc<"projects"> }) => {
         className="h-auto items-start justify-start p-4 bg-background border rounded-none flex flex-col gap-2"
       >
         <Link
-          href={`/project/${data._id}`}
+          href={`/projects/${data._id}`}
           className="group"
         >
           <div className="flex items-center justify-between w-full">

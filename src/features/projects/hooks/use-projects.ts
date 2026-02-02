@@ -16,6 +16,10 @@ export const useCreateProject = () => {
   return useMutation(api.projects.create).withOptimisticUpdate(
     (localStore, args) => {
       const existingProjects = localStore.getQuery(api.projects.get);
+      const existingPartialProjects = localStore.getQuery(
+        api.projects.getPartial,
+        { limit: 6 },
+      );
 
       if (existingProjects !== undefined) {
         const now = Date.now();
@@ -31,6 +35,13 @@ export const useCreateProject = () => {
           newProject,
           ...existingProjects,
         ]);
+
+        if (existingPartialProjects !== undefined) {
+          localStore.setQuery(api.projects.getPartial, { limit: 6 }, [
+            newProject,
+            ...existingPartialProjects.slice(0, 5),
+          ]);
+        }
       }
     },
   );

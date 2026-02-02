@@ -30,8 +30,8 @@ const ProjectsView = () => {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey) {
-        if (e.key === "r") {
+      if (e.altKey && (e.metaKey || e.ctrlKey)) {
+        if (e.key === "k") {
           e.preventDefault();
           setCommandDialogOpen(true);
         }
@@ -111,9 +111,6 @@ const ProjectsView = () => {
 
             <ProjectsList onViewAll={() => setCommandDialogOpen(true)} />
           </div>
-        </div>
-        <div className="mt-4 text-sm text-accent">
-          Press Ctrl + r for activating the command dialog
         </div>
       </div>
     </>

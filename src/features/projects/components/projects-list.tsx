@@ -30,7 +30,7 @@ const ProjectsList = ({ onViewAll }: ProjectsListProps) => {
               onClick={onViewAll}
             >
               <span>View all</span>
-              <Kbd className="bg-primary border">Ctrl + K</Kbd>
+              <Kbd className="bg-primary border">Ctrl + Alt + k</Kbd>
             </button>
           </div>
 
