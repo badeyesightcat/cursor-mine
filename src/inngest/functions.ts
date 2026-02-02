@@ -35,7 +35,9 @@ export const demoGenerate = inngest.createFunction(
         model: anthropic("claude-3-haiku-20240307"),
         prompt: finalPrompt,
         experimental_telemetry: {
-          isEnabled: true,
+          isEnabled:
+            process.env.NODE_ENV !== "production" ||
+            process.env.AI_TELEMETRY_ENABLED === "true",
           recordInputs: true,
           recordOutputs: true,
         },

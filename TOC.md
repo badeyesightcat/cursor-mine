@@ -62,3 +62,11 @@
 - Monitor AI calls and token usage
 - Add structured logs for user interactions
 - Implement user context for better debugging
+
+## chapter 7. projects
+
+- Build landing page with the branding (UI)
+- Build projects creation and get feature (Backend)
+- Create projects list layout (UI)
+- Add keyboard shortcuts and command palette (UX, UI)
+- screenshot for the chapter: <img src="./project_screenshots/07-projects.png" width="500">
